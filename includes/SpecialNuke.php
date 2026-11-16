@@ -15,6 +15,7 @@ use MediaWiki\Language\Language;
 use MediaWiki\Page\File\FileDeleteForm;
 use MediaWiki\Permissions\PermissionManager;
 use MediaWiki\Request\WebRequest;
+use MediaWiki\Revision\RevisionRecord;
 use MediaWiki\SpecialPage\SpecialPage;
 use MediaWiki\Title\NamespaceInfo;
 use MediaWiki\Title\Title;
@@ -438,7 +439,7 @@ class SpecialNuke extends SpecialPage {
 	protected function getNewPages( $username, $limit, $namespace = null, $tempnames = [] ): array {
 		$dbr = $this->dbProvider->getReplicaDatabase();
 		$queryBuilder = $dbr->newSelectQueryBuilder()
-			->select( [ 'page_title', 'page_namespace' ] )
+			->select( [ 'page_title', 'page_namespace', 'rc_deleted' ] )
 			->from( 'recentchanges' )
 			->join( 'actor', null, 'actor_id=rc_actor' )
 			->join( 'page', null, 'page_id=rc_cur_id' )
@@ -457,6 +458,19 @@ class SpecialNuke extends SpecialPage {
 			$actornames = array_filter( [ $username, ...$tempnames ] );
 			if ( $actornames ) {
 				$queryBuilder->andWhere( [ 'actor_name' => $actornames ] );
+			}
+
+			// Listing these rows would confirm that a hidden name created the pages
+			$authority = $this->getAuthority();
+			if ( !$authority->isAllowed( 'deletedhistory' ) ) {
+				$queryBuilder->andWhere(
+					$dbr->bitAnd( 'rc_deleted', RevisionRecord::DELETED_USER ) . ' = 0'
+				);
+			} elseif ( !$authority->isAllowedAny( 'suppressrevision', 'viewsuppressed' ) ) {
+				$queryBuilder->andWhere(
+					$dbr->bitAnd( 'rc_deleted', RevisionRecord::SUPPRESSED_USER ) . ' != ' .
+						RevisionRecord::SUPPRESSED_USER
+				);
 			}
 		}
 
@@ -559,7 +573,12 @@ class SpecialNuke extends SpecialPage {
 		foreach ( $result as $row ) {
 			$pages[] = [
 				Title::makeTitle( $row->page_namespace, $row->page_title ),
-				$username === '' ? $row->rc_user_text : false
+				// The creator name, or false when it is hidden from the viewer
+				$username === '' && RevisionRecord::userCanBitfield(
+					(int)$row->rc_deleted,
+					RevisionRecord::DELETED_USER,
+					$this->getAuthority()
+				) ? $row->rc_user_text : false
 			];
 		}
 
