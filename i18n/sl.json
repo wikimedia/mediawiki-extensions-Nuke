@@ -13,6 +13,7 @@
 	"nuke-list": "Naslednje strani je pred kratkim {{GENDER:$1|ustvaril uporabnik|ustvarila uporabnica|ustvaril_a uporabnik_ca}} [[Special:Contributions/$1|$1]].\nIzberite, katere strani želite izbrisati, podajte povzetek urejanja in kliknite »Izbriši izbrano«, da začnete brisanje strani.",
 	"nuke-list-multiple": "Naslednje strani so bile ustvarjene pred kratkim. Izberite, katere strani želite izbrisati, podajte povzetek urejanja in kliknite »Izbriši izbrano«, da začnete brisanje strani.",
 	"nuke-defaultreason": "Množično brisanje strani, ki jih je {{GENDER:$1|dodal|dodala|dodal_a}} [[Special:Contributions/$1|$1]]",
+	"nuke-defaultreason-tempaccount": "Množično izbris strani, ki so jih dodali začasni računi",
 	"nuke-multiplepeople": "Množični izbris nedavno dodanih strani",
 	"nuke-tools": "To orodje omogoča množični izbris strani, ki jih je nedavno ustvaril določen uporabnik ali IP.\nVnesite uporabniško ime ali IP, da pridobite seznam strani za izbris, ali pustite prazno za vse uporabnike.",
 	"nuke-submit-user": "Navedi strani",

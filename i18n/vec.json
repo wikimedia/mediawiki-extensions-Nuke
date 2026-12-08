@@ -2,16 +2,31 @@
 	"@metadata": {
 		"authors": [
 			"Candalua",
-			"Fierodelveneto"
+			"Fierodelveneto",
+			"Vajotwo"
 		]
 	},
 	"nuke": "Descançełasion de masa",
+	"action-nuke": "scansełar pàjine in masa",
 	"nuke-desc": "Consente ai aministradori la [[Special:Nuke|scancelazion in massa]] de le pagine",
 	"nuke-nopages": "No xe stà catà pagine nove creà da [[Special:Contributions/$1|$1]] tra le modifiche recenti.",
 	"nuke-list": "Le seguenti pagine le xe stà creà de recente da [[Special:Contributions/$1|$1]]; inserissi un comento e conferma la scancelazion.",
-	"nuke-defaultreason": "Scancelazion de massa de le pagine creà da $1",
-	"nuke-tools": "Sto strumento el permete la scancelazion in massa de le pagine creà de recente da un determinato utente o IP. Inserissi el nome utente o l'IP par la lista de le pagine da scancelar:",
+	"nuke-defaultreason": "Scansełasion de masa de łe pàjine xontà da [[Special:Contributions/$1|{{GENDER:$1|$1}}]]",
+	"nuke-defaultreason-tempaccount": "Scansełasion de masa de łe pàjine xontà da conti tenporanei",
+	"nuke-multiplepeople": "Scansełasion de masa de łe pàjine xontà de resente",
+	"nuke-tools": "Sto strumento el parmete de scansełar in masa łe pàjine xontà de resente da na utensa o da un indiriso IP.\nInserisi el nome utensa o l’indiriso IP par aver na łista de pàjine da scansełar, o łasa vodo par tute łe utense.",
+	"nuke-tools-tempaccount": "Sto strumento el parmete de scansełar in masa łe pàjine xontà de resente da na utensa o da un conto tenporaneo. Inserisi un nome utensa o un indiriso IP par aver na łista de pàjine da scansełar, o łasa vodo par tute łe utense. Se te inserisi un indiriso IP, se ełenca tute łe pàjine creà da chel IP o da conti tenporanei doparà da chel IP.",
 	"nuke-submit-user": "Và",
 	"nuke-submit-delete": "Scancela la selezion",
-	"right-nuke": "Descançełasion de pàjine de masa"
+	"right-nuke": "Descançełasion de pàjine de masa",
+	"nuke-userorip": "Nome utensa, indiriso IP o vodo:",
+	"nuke-maxpages": "Nùmaro de pàjine da recuperar (màsimo 500):",
+	"nuke-deleted": "Ła pàjina '''$1''' ła xe stà scansełà.",
+	"nuke-deletion-queued": "Ła pàjina '''$1''' ła xe stà mesa in coa par ła scansełasion.",
+	"nuke-not-deleted": "'''No se ga podesto''' scansełar ła pàjina [[:$1]].",
+	"nuke-delete-more": "[[Special:Nuke|Scanseła altre pàjine]]",
+	"nuke-pattern": "Modeło SQL LIKE (par exenpio %) par el nome de ła pàjina:",
+	"nuke-viewchanges": "cronołojia",
+	"nuke-linkoncontribs": "scanseła in masa",
+	"nuke-linkoncontribs-text": "Scanseła in masa łe pàjine de cui {{GENDER:$1|sta utensa}} ła xe l’ùnega autora"
 }
