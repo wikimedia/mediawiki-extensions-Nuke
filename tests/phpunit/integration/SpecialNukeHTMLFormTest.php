@@ -1956,8 +1956,8 @@ class SpecialNukeHTMLFormTest extends SpecialPageTestBase {
 
 	public function testDelete() {
 		$pages = [];
-		$pages[] = $this->insertPage( 'Page123', 'Test', NS_MAIN )[ 'title' ];
-		$pages[] = $this->insertPage( 'Paging456', 'Test', NS_MAIN )[ 'title' ];
+		$pages[] = $this->insertPage( 'Page123', 'Test', NS_MAIN )[ 'title' ]->getPrefixedDBkey();
+		$pages[] = $this->insertPage( 'Paging456', 'Test', NS_MAIN )[ 'title' ]->getPrefixedDBkey();
 
 		$admin = $this->getTestSysop()->getUser();
 
@@ -2000,9 +2000,9 @@ class SpecialNukeHTMLFormTest extends SpecialPageTestBase {
 
 		$this->overrideConfigValue( MainConfigNames::EnableUploads, true );
 
-		$pages[] = $this->uploadTestFile( $testUser )[ 'title' ];
-		$pages[] = $this->insertPage( 'Page123', 'Test', NS_MAIN, $testUser )[ 'title' ];
-		$pages[] = $this->insertPage( 'Paging456', 'Test', NS_MAIN, $testUser )[ 'title' ];
+		$pages[] = $this->uploadTestFile( $testUser )[ 'title' ]->getPrefixedDBkey();
+		$pages[] = $this->insertPage( 'Page123', 'Test', NS_MAIN, $testUser )[ 'title' ]->getPrefixedDBkey();
+		$pages[] = $this->insertPage( 'Paging456', 'Test', NS_MAIN, $testUser )[ 'title' ]->getPrefixedDBkey();
 
 		$admin = $this->getTestSysop()->getUser();
 
@@ -2035,9 +2035,9 @@ class SpecialNukeHTMLFormTest extends SpecialPageTestBase {
 
 		$this->overrideConfigValue( MainConfigNames::EnableUploads, true );
 
-		$pages[] = $this->uploadTestFile( $testUser )[ 'title' ];
-		$pages[] = $this->insertPage( 'Page123', 'Test', NS_MAIN, $testUser )[ 'title' ];
-		$pages[] = $this->insertPage( 'Paging456', 'Test', NS_MAIN, $testUser )[ 'title' ];
+		$pages[] = $this->uploadTestFile( $testUser )[ 'title' ]->getPrefixedDBkey();
+		$pages[] = $this->insertPage( 'Page123', 'Test', NS_MAIN, $testUser )[ 'title' ]->getPrefixedDBkey();
+		$pages[] = $this->insertPage( 'Paging456', 'Test', NS_MAIN, $testUser )[ 'title' ]->getPrefixedDBkey();
 
 		$admin = $this->getTestSysop()->getUser();
 
@@ -2065,14 +2065,16 @@ class SpecialNukeHTMLFormTest extends SpecialPageTestBase {
 		$pages = [];
 		$pages[] = $this->insertPage( 'Page123', 'Test', NS_MAIN )[ 'title' ];
 		$pages[] = $this->insertPage( 'Paging 456', 'Test', NS_MAIN )[ 'title' ];
-		$skippedPage = $this->insertPage( 'Page 789', 'Test', NS_MAIN )['title'];
+		$skippedPage = $this->insertPage( 'Page 789', 'Test', NS_MAIN )[ 'title' ];
 
 		$admin = $this->getTestSysop()->getUser();
 
 		$request = new FauxRequest( [
 			'action' => 'delete',
 			'wpDeleteReasonList' => 'Vandalism',
-			'originalPageList' => implode( '|', $pages ),
+			'originalPageList' => implode( '|', array_map( static function ( Title $page ) {
+				return $page->getPrefixedDBkey();
+			}, $pages ) ),
 			'pages' => [ $skippedPage->getPrefixedDBkey() ],
 			'wpFormIdentifier' => 'nukelist',
 			'wpEditToken' => $admin->getEditToken(),
@@ -2098,8 +2100,8 @@ class SpecialNukeHTMLFormTest extends SpecialPageTestBase {
 
 	public function testDeleteDropdownReason() {
 		$pages = [];
-		$pages[] = $this->insertPage( 'Page123', 'Test', NS_MAIN )[ 'title' ];
-		$pages[] = $this->insertPage( 'Paging456', 'Test', NS_MAIN )[ 'title' ];
+		$pages[] = $this->insertPage( 'Page123', 'Test', NS_MAIN )[ 'title' ]->getPrefixedDBkey();
+		$pages[] = $this->insertPage( 'Paging456', 'Test', NS_MAIN )[ 'title' ]->getPrefixedDBkey();
 
 		$admin = $this->getTestSysop()->getUser();
 
@@ -2124,8 +2126,8 @@ class SpecialNukeHTMLFormTest extends SpecialPageTestBase {
 
 	public function testDeleteCustomReason() {
 		$pages = [];
-		$pages[] = $this->insertPage( 'Page123', 'Test', NS_MAIN )[ 'title' ];
-		$pages[] = $this->insertPage( 'Paging456', 'Test', NS_MAIN )[ 'title' ];
+		$pages[] = $this->insertPage( 'Page123', 'Test', NS_MAIN )[ 'title' ]->getPrefixedDBkey();
+		$pages[] = $this->insertPage( 'Paging456', 'Test', NS_MAIN )[ 'title' ]->getPrefixedDBkey();
 
 		$admin = $this->getTestSysop()->getUser();
 
@@ -2209,9 +2211,12 @@ class SpecialNukeHTMLFormTest extends SpecialPageTestBase {
 	public function testDeleteHook() {
 		$wasCalled = false;
 		$pages = [];
-		$pages[] = $this->insertPage( 'Bad article', 'test', NS_MAIN )['title'];
-		$pages[] = $this->insertPage( 'DO NOT DELETE', 'test', NS_MAIN )['title'];
-		$pages[] = $this->insertPage( 'Bad article 2', 'test', NS_MAIN )['title'];
+		$pages[] = $this->insertPage( 'Bad article', 'test', NS_MAIN )[ 'title' ]
+			->getPrefixedDBkey();
+		$pages[] = $this->insertPage( 'DO NOT DELETE', 'test', NS_MAIN )[ 'title' ]
+			->getPrefixedDBkey();
+		$pages[] = $this->insertPage( 'Bad article 2', 'test', NS_MAIN )[ 'title' ]
+			->getPrefixedDBkey();
 		$this->setTemporaryHook(
 			"NukeDeletePage",
 			static function ( Title $title, $reason, &$deletionResult ) use ( &$wasCalled ) {
@@ -2242,9 +2247,12 @@ class SpecialNukeHTMLFormTest extends SpecialPageTestBase {
 
 	public function testOldDeleteProtectedPage() {
 		$pages = [];
-		$pages[] = $this->insertPage( 'Page123', 'Test', NS_MAIN )[ 'title' ];
-		$pages[] = $this->insertPage( 'Page456', 'Test', NS_MAIN )[ 'title' ];
-		$pages[] = $this->insertPage( 'Page789', 'Test', NS_MAIN )[ 'title' ];
+		$pages[] = $this->insertPage( 'Page123', 'Test', NS_MAIN )[ 'title' ]
+			->getPrefixedDBkey();
+		$pages[] = $this->insertPage( 'Page456', 'Test', NS_MAIN )[ 'title' ]
+			->getPrefixedDBkey();
+		$pages[] = $this->insertPage( 'Page789', 'Test', NS_MAIN )[ 'title' ]
+			->getPrefixedDBkey();
 
 		$this->overrideConfigValues( [
 			"GroupPermissions" => [
@@ -2257,7 +2265,7 @@ class SpecialNukeHTMLFormTest extends SpecialPageTestBase {
 
 		$services = $this->getServiceContainer();
 		$page = $services->getWikiPageFactory()
-			->newFromTitle( $pages[2] );
+			->newFromTitle( Title::newFromText( $pages[2] ) );
 		$restrictions = [];
 		foreach ( $services->getRestrictionStore()->listApplicableRestrictionTypes( $page ) as $type ) {
 			$restrictions[$type] = "sysop";
