@@ -3,10 +3,10 @@
 namespace MediaWiki\Extension\Nuke;
 
 use DateTime;
-use MediaWiki\CheckUser\Services\CheckUserTemporaryAccountsByIPLookup;
 use MediaWiki\Deferred\DeferredUpdates;
 use MediaWiki\Exception\ErrorPageError;
 use MediaWiki\Exception\PermissionsError;
+use MediaWiki\Extension\CheckUser\Services\CheckUserTemporaryAccountsByIPLookup;
 use MediaWiki\Extension\Nuke\Form\SpecialNukeCodexUIRenderer;
 use MediaWiki\Extension\Nuke\Form\SpecialNukeHTMLFormUIRenderer;
 use MediaWiki\Extension\Nuke\Form\SpecialNukeUIRenderer;
@@ -321,7 +321,7 @@ class SpecialNuke extends SpecialPage {
 
 	/**
 	 * Does the user have the appropriate permissions and have they enabled in preferences?
-	 * Adapted from MediaWiki\CheckUser\Api\Rest\Handler\AbstractTemporaryAccountHandler::checkPermissions
+	 * Adapted from MediaWiki\Extension\CheckUser\Api\Rest\Handler\AbstractTemporaryAccountHandler::checkPermissions
 	 *
 	 * @param User $currentUser
 	 *

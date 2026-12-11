@@ -1,6 +1,6 @@
 <?php
 
-use MediaWiki\CheckUser\Services\CheckUserTemporaryAccountsByIPLookup;
+use MediaWiki\Extension\CheckUser\Services\CheckUserTemporaryAccountsByIPLookup;
 use MediaWiki\MediaWikiServices;
 
 // PHPUnit doesn't understand code coverage for code outside of classes/functions,
