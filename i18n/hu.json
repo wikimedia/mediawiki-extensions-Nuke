@@ -55,6 +55,8 @@
 	"nuke-searchnotice-minmorethanmax": "A legkisebb méret bájtban nagyobb a legnagyobb méretnél, ezért egyetlen lap sem felelhet meg ezeknek a feltételeknek.",
 	"nuke-searchnotice-negmax": "A legnagyobb méret bájtban nullánál kisebb, ezért figyelmen kívül marad.",
 	"nuke-searchnotice-negmin": "A legkisebb méret bájtban nullánál kisebb, ezért figyelmen kívül marad.",
+	"nuke-searchnotice-min-exceeds-max": "A bájtban megadott minimális méret meghaladja a megengedett legnagyobb lapméretet.",
+	"nuke-searchnotice-max-exceeds-max": "A bájtban megadott maximális méret meghaladja a megengedett legnagyobb lapméretet.",
 	"nuke-noselected": "A folytatáshoz válaszd ki a törlésre várólistára helyezendő lapokat.",
 	"nuke-associated-limited": "Egyes lapokat nem lehetett listázni, mert a hozzájuk tartozó lapok (vitalapok, átirányítások) hozzáadása túllépné a korlátot.",
 	"nuke-viewchanges": "laptörténet",
