@@ -1,3 +1,5 @@
+'use strict';
+
 // Adapted from CommunityRequests (https://w.wiki/EwsM)
 module.exports = {
 	// Automatically clear mock calls and instances between every test
